@@ -21,3 +21,96 @@ body {
   background-clip: text;
   color: transparent;
 }
+
+.brand-text-anim {
+  background-image: linear-gradient(90deg, #a5b4fc, #f0abfc, #fdba74, #f0abfc, #a5b4fc);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shine 8s linear infinite;
+}
+
+.blob {
+  animation: float 14s ease-in-out infinite;
+}
+
+.blob-2 {
+  animation-delay: -5s;
+  animation-duration: 17s;
+}
+
+.blob-3 {
+  animation-delay: -9s;
+  animation-duration: 20s;
+}
+
+.logo-float {
+  animation: bob 6s ease-in-out infinite;
+}
+
+.fade-up {
+  animation: fadeUp 0.7s ease-out both;
+}
+
+.grid-bg {
+  background-image: linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+}
+
+@keyframes shine {
+  to {
+    background-position: 300% 0;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(30px, -20px) scale(1.08);
+  }
+  66% {
+    transform: translate(-20px, 20px) scale(0.95);
+  }
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(2deg);
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-text-anim,
+  .blob,
+  .logo-float,
+  .fade-up {
+    animation: none;
+  }
+}
+
+input[type='search']::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}

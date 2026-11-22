@@ -1,0 +1,227 @@
+export const TAGS = ['Học tập', 'Trò chơi', 'Công cụ', 'Du lịch'] as const
+export type Tag = (typeof TAGS)[number]
+
+export interface Project {
+  id: string
+  name: string
+  description: string
+  url: string
+  tag: Tag
+  icon: string
+}
+
+export interface Channel {
+  name: string
+  description: string
+  handle: string
+  url: string
+  icon: string
+}
+
+export interface SiteContent {
+  hero: { title: string; subtitle: string }
+  projects: Project[]
+  channels: Channel[]
+  tiktok: { handle: string; url: string }
+  email: string
+}
+
+export const TAG_STYLES: Record<Tag, string> = {
+  'Học tập': 'bg-emerald-400/15 text-emerald-300 ring-emerald-400/30',
+  'Trò chơi': 'bg-pink-400/15 text-pink-300 ring-pink-400/30',
+  'Công cụ': 'bg-sky-400/15 text-sky-300 ring-sky-400/30',
+  'Du lịch': 'bg-amber-400/15 text-amber-300 ring-amber-400/30',
+}
+
+export const TAG_GRADIENTS: Record<Tag, string> = {
+  'Học tập': 'from-emerald-400 to-teal-600',
+  'Trò chơi': 'from-pink-400 to-rose-600',
+  'Công cụ': 'from-sky-400 to-indigo-600',
+  'Du lịch': 'from-amber-400 to-orange-600',
+}
+
+export const CHANNEL_GRADIENTS = [
+  'from-pink-500 via-rose-500 to-orange-400',
+  'from-indigo-500 via-violet-500 to-fuchsia-500',
+]
+
+export const MAX_PROJECTS = 60
+
+export const DEFAULT_CONTENT: SiteContent = {
+  hero: {
+    title: 'VHP Media',
+    subtitle: 'Ngôi nhà chung của các ứng dụng, trò chơi và kênh video miễn phí của VH Phước.',
+  },
+  projects: [
+    {
+      id: 'gau-truc-xanh',
+      name: 'Gấu Trúc Xanh — Học Ngoại Ngữ',
+      description:
+        'Học tiếng Trung HSK 1–9 và tiếng Anh miễn phí cho người Việt, thi thử HSK và TOEIC, trò chơi, kết bạn học cùng.',
+      url: 'https://greenpandavn.github.io/',
+      tag: 'Học tập',
+      icon: '🐼',
+    },
+    {
+      id: 'tro-choi',
+      name: 'Trò chơi — Gấu Trúc Xanh',
+      description: 'Tô màu cho bé, tượng 3D, cờ tướng, cờ vua, Rubik 3D, ghép hình. Miễn phí cho trẻ em.',
+      url: 'https://game.vhphuoc.shop',
+      tag: 'Trò chơi',
+      icon: '🎨',
+    },
+    {
+      id: 'tao-ma-qr',
+      name: 'Tạo Mã QR Miễn Phí',
+      description: 'Tạo mã VietQR chuyển khoản ngân hàng miễn phí, thẻ QR đẹp, danh thiếp có mã QR.',
+      url: 'https://qr.vhphuoc.shop',
+      tag: 'Công cụ',
+      icon: '🔳',
+    },
+    {
+      id: 'gia-pha',
+      name: 'Gia Phả Thông Minh',
+      description: 'Lưu trữ cây gia phả, tra cứu cách xưng hô họ hàng, dòng thời gian, xuất Excel/PDF/PNG.',
+      url: 'https://smart-family-tree-gray.vercel.app',
+      tag: 'Công cụ',
+      icon: '🌳',
+    },
+    {
+      id: 'am-thanh-12-con-giap',
+      name: 'Bảng Âm Thanh 12 Con Giáp',
+      description: 'Chạm vào con vật để nghe tiếng kêu thật — giúp bé học 12 con giáp.',
+      url: 'https://virusphuoc-blip.github.io/bang-am-thanh-12-con-giap/',
+      tag: 'Trò chơi',
+      icon: '🐯',
+    },
+    {
+      id: 'du-lich-trung-quoc',
+      name: 'Du Lịch Trung Quốc',
+      description: 'Cẩm nang ~40 điểm đến Trung Quốc cho người Việt, tính khoảng cách, lập lịch trình, đổi tiền tệ.',
+      url: 'https://du-lich-trung-quoc.vercel.app',
+      tag: 'Du lịch',
+      icon: '🏯',
+    },
+    {
+      id: 'loc-ninh-3d',
+      name: 'Khám Phá Lộc Ninh 3D',
+      description: 'Bản đồ 3D tương tác các điểm đến ở Lộc Ninh.',
+      url: 'https://kham-pha-loc-ninh-3d.vercel.app',
+      tag: 'Du lịch',
+      icon: '🗺️',
+    },
+    {
+      id: 'storycut',
+      name: 'Storycut',
+      description: 'Công cụ ghép video trên máy tính: dòng thời gian, phụ đề, logo, xuất 1080p.',
+      url: 'https://github.com/virusphuoc-blip/storycut',
+      tag: 'Công cụ',
+      icon: '🎬',
+    },
+  ],
+  channels: [
+    {
+      name: 'VH Phước',
+      description: 'Video và bài hát cho bé.',
+      handle: '@vhphuocmedia',
+      url: 'https://www.youtube.com/@vhphuocmedia',
+      icon: '🎵',
+    },
+    {
+      name: 'VHP Media',
+      description: 'Trò chơi và tin tức nhanh.',
+      handle: '@phuocvh2555',
+      url: 'https://www.youtube.com/@phuocvh2555',
+      icon: '🎮',
+    },
+  ],
+  tiktok: { handle: '@vhphuocln', url: 'https://www.tiktok.com/@vhphuocln' },
+  email: 'huuphuocln@gmail.com',
+}
+
+export function isSafeUrl(url: string): boolean {
+  try {
+    const u = new URL(url)
+    return u.protocol === 'https:' || u.protocol === 'http:'
+  } catch {
+    return false
+  }
+}
+
+export function isEmail(value: string): boolean {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)
+}
+
+/** Button label: code-hosting downloads get "Xem / Tải về", everything else "Mở ứng dụng". */
+export function linkLabel(link: string): string {
+  try {
+    return new URL(link).hostname === 'github.com' ? 'Xem / Tải về' : 'Mở ứng dụng'
+  } catch {
+    return 'Mở ứng dụng'
+  }
+}
+
+function str(v: unknown, fallback: string, max = 500): string {
+  return typeof v === 'string' && v.trim() ? v.trim().slice(0, max) : fallback
+}
+
+function url(v: unknown, fallback: string): string {
+  return typeof v === 'string' && isSafeUrl(v.trim()) ? v.trim() : fallback
+}
+
+function isTag(v: unknown): v is Tag {
+  return typeof v === 'string' && (TAGS as readonly string[]).includes(v)
+}
+
+export function newId(): string {
+  return Math.random().toString(36).slice(2, 10)
+}
+
+/** Validate untrusted (Firestore) data; anything malformed falls back to defaults. */
+export function normalizeContent(raw: unknown): SiteContent {
+  const d = DEFAULT_CONTENT
+  if (!raw || typeof raw !== 'object') return d
+  const r = raw as Record<string, unknown>
+  const hero = (r.hero ?? {}) as Record<string, unknown>
+  const tiktok = (r.tiktok ?? {}) as Record<string, unknown>
+
+  const projects = Array.isArray(r.projects)
+    ? r.projects
+        .filter((p): p is Record<string, unknown> => !!p && typeof p === 'object')
+        .map((p) => ({
+          id: str(p.id, newId(), 40),
+          name: str(p.name, '', 120),
+          description: str(p.description, '', 400),
+          url: url(p.url, ''),
+          tag: isTag(p.tag) ? p.tag : 'Công cụ',
+          icon: str(p.icon, '✨', 8),
+        }))
+        .filter((p) => p.name && p.url)
+        .slice(0, MAX_PROJECTS)
+    : d.projects
+
+  const channels = d.channels.map((dc, i) => {
+    const c = (Array.isArray(r.channels) ? r.channels[i] : null) as Record<string, unknown> | null
+    if (!c || typeof c !== 'object') return dc
+    return {
+      name: str(c.name, dc.name, 80),
+      description: str(c.description, dc.description, 200),
+      handle: str(c.handle, dc.handle, 80),
+      url: url(c.url, dc.url),
+      icon: str(c.icon, dc.icon, 8),
+    }
+  })
+
+  return {
+    hero: { title: str(hero.title, d.hero.title, 80), subtitle: str(hero.subtitle, d.hero.subtitle, 300) },
+    projects: projects.length ? projects : d.projects,
+    channels,
+    tiktok: { handle: str(tiktok.handle, d.tiktok.handle, 80), url: url(tiktok.url, d.tiktok.url) },
+    email: typeof r.email === 'string' && isEmail(r.email.trim()) ? r.email.trim() : d.email,
+  }
+}
+
+/** Lowercase, strip Vietnamese diacritics for forgiving search. */
+export function fold(s: string): string {
+  return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'd').toLowerCase()
+}

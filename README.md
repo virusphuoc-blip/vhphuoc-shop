@@ -9,6 +9,20 @@ npm run build   # build vào dist/
 npm run lint
 ```
 
-Danh sách dự án/kênh/liên hệ nằm trong `src/data.ts`; phiên bản trong `src/version.ts`.
+Nội dung mặc định nằm trong `src/lib/content.ts`; phiên bản trong `src/version.ts`.
+
+## Firebase (trang Quản trị `#/quan-tri`)
+
+- Nội dung trang lưu ở Firestore, document `site/content`. Khách chỉ đọc; lỗi mạng hoặc chưa cấu hình thì dùng nội dung mặc định.
+- Config chỉ lấy từ biến môi trường `VITE_FIREBASE_*` (Vercel env vars, hoặc `.env.local` git-ignored — xem `.env.example`).
+- Đăng nhập: tên `phuocvh` → Firebase Auth Email/Password `phuocvh@vhphuoc.shop`. Tài khoản do chủ sở hữu tạo trong Firebase console.
+- `firestore.rules`: đọc công khai, chỉ admin được ghi. Chủ sở hữu tự duyệt và đăng trong Firebase console.
+
+Chạy thử với emulator (cần Java 21+):
+
+```bash
+npx firebase emulators:start --only auth,firestore --project demo-vhp-media
+VITE_FIREBASE_EMULATOR=1 npx vite build --outDir dist-emu && npx vite preview --outDir dist-emu
+```
 
 © 2026 VH Phước. Mọi nội dung thuộc về VH Phước.

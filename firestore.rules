@@ -1,0 +1,23 @@
+rules_version = '2';
+
+// VHP Media homepage — owner reviews and publishes these rules in the Firebase console.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null && request.auth.token.email == 'phuocvh@vhphuoc.shop';
+    }
+
+    // All homepage content lives in this single document.
+    match /site/content {
+      allow read: if true;
+      allow write: if isAdmin()
+        && request.resource.data.keys().hasOnly(['hero', 'projects', 'channels', 'tiktok', 'email', 'updatedAt'])
+        && request.resource.data.projects is list
+        && request.resource.data.projects.size() <= 60;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
