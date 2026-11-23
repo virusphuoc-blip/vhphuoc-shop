@@ -8,6 +8,7 @@ export interface Project {
   url: string
   tag: Tag
   icon: string
+  isNew?: boolean
 }
 
 export interface Channel {
@@ -53,6 +54,35 @@ export const DEFAULT_CONTENT: SiteContent = {
     subtitle: 'Ngôi nhà chung của các ứng dụng, trò chơi và kênh video miễn phí của VH Phước.',
   },
   projects: [
+    {
+      id: 'vhp-shop',
+      name: 'VHP Shop — Tạo Web Bán Hàng',
+      description:
+        'Tự tạo cửa hàng online của riêng bạn với 32 mẫu đẹp, đăng sản phẩm, nhận đơn qua Zalo. Gói Thường miễn phí.',
+      url: 'https://shop.vhphuoc.io.vn',
+      tag: 'Công cụ',
+      icon: '🛍️',
+      isNew: true,
+    },
+    {
+      id: '2hand',
+      name: '2Hand — Chợ Đồ Cũ & Mới',
+      description:
+        'Mua bán đồ cũ và đồ mới toàn quốc, đăng tin miễn phí, tin được quản trị duyệt trước khi hiển thị.',
+      url: 'https://2hand.vhphuoc.io.vn',
+      tag: 'Công cụ',
+      icon: '♻️',
+      isNew: true,
+    },
+    {
+      id: 'vhp-chat',
+      name: 'VHP Chat — Nhắn Tin & Gọi Video',
+      description: 'Chat 1-1 và nhóm, gọi thoại/video miễn phí, không cần cài app.',
+      url: 'https://chat.vhphuoc.io.vn',
+      tag: 'Công cụ',
+      icon: '💬',
+      isNew: true,
+    },
     {
       id: 'gau-truc-xanh',
       name: 'Gấu Trúc Xanh — Học Ngoại Ngữ',
@@ -101,14 +131,6 @@ export const DEFAULT_CONTENT: SiteContent = {
       url: 'https://du-lich-trung-quoc.vercel.app',
       tag: 'Du lịch',
       icon: '🏯',
-    },
-    {
-      id: 'loc-ninh-3d',
-      name: 'Khám Phá Lộc Ninh 3D',
-      description: 'Bản đồ 3D tương tác các điểm đến ở Lộc Ninh.',
-      url: 'https://kham-pha-loc-ninh-3d.vercel.app',
-      tag: 'Du lịch',
-      icon: '🗺️',
     },
     {
       id: 'storycut',
@@ -195,6 +217,7 @@ export function normalizeContent(raw: unknown): SiteContent {
           url: url(p.url, ''),
           tag: isTag(p.tag) ? p.tag : 'Công cụ',
           icon: str(p.icon, '✨', 8),
+          ...(p.isNew === true ? { isNew: true } : {}),
         }))
         .filter((p) => p.name && p.url)
         .slice(0, MAX_PROJECTS)

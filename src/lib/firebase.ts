@@ -74,7 +74,8 @@ export async function fetchContent(timeoutMs = 6000): Promise<SiteContent | null
 
 export async function saveContent(content: SiteContent): Promise<void> {
   await getAuth()
-  await setDoc(contentRef(), { ...content, updatedAt: serverTimestamp() })
+  const clean = JSON.parse(JSON.stringify(content)) as SiteContent
+  await setDoc(contentRef(), { ...clean, updatedAt: serverTimestamp() })
 }
 
 export function getAuth(): Promise<Auth> {

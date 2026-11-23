@@ -159,6 +159,11 @@ function Projects({ content }: { content: SiteContent }) {
                 </div>
                 <div className="min-w-0">
                   <span className={`inline-block rounded-full px-2 py-0.5 text-[11px] font-semibold ring-1 ${TAG_STYLES[p.tag]}`}>{p.tag}</span>
+                  {p.isNew && (
+                    <span className="brand-gradient ml-1.5 inline-block rounded-full px-2 py-0.5 text-[11px] font-bold text-white shadow-md shadow-fuchsia-500/30" data-testid="new-badge">
+                      Mới
+                    </span>
+                  )}
                   <h3 className="mt-1 font-bold leading-snug">{p.name}</h3>
                 </div>
               </div>

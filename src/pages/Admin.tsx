@@ -250,6 +250,10 @@ function Editor({ user }: { user: User }) {
                 <input className={input} value={p.name} onChange={(e) => setProject(i, { name: e.target.value })} data-testid="project-name" />
               </Field>
             </div>
+            <label className="flex items-center gap-2 text-sm text-white/80">
+              <input type="checkbox" className="h-4 w-4 accent-fuchsia-500" checked={!!p.isNew} onChange={(e) => setProject(i, { isNew: e.target.checked || undefined })} />
+              Gắn nhãn “Mới”
+            </label>
             <Field label="Mô tả">
               <textarea className={`${input} min-h-16`} value={p.description} onChange={(e) => setProject(i, { description: e.target.value })} />
             </Field>
