@@ -9,6 +9,7 @@ export interface Project {
   tag: Tag
   icon: string
   isNew?: boolean
+  comingSoon?: boolean
 }
 
 export interface Channel {
@@ -76,8 +77,8 @@ export const DEFAULT_CONTENT: SiteContent = {
     },
     {
       id: 'vhp-chat',
-      name: 'VHP Chat — Nhắn Tin & Gọi Video',
-      description: 'Chat 1-1 và nhóm, gọi thoại/video miễn phí, không cần cài app.',
+      name: 'VHP Chat — Nhắn Tin & Họp Nhóm',
+      description: 'Nhắn tin, gọi thoại/video 1-1 và họp nhóm trực tuyến miễn phí, không cần cài app.',
       url: 'https://chat.vhphuoc.io.vn',
       tag: 'Công cụ',
       icon: '💬',
@@ -87,10 +88,36 @@ export const DEFAULT_CONTENT: SiteContent = {
       id: 'gau-truc-xanh',
       name: 'Gấu Trúc Xanh — Học Ngoại Ngữ',
       description:
-        'Học tiếng Trung HSK 1–9 và tiếng Anh miễn phí cho người Việt, thi thử HSK và TOEIC, trò chơi, kết bạn học cùng.',
-      url: 'https://greenpandavn.github.io/',
+        'GreenPanda: học miễn phí tiếng Trung (HSK 1–9), Anh, Hàn, Nhật, Thái cho người Việt, thi thử HSK và TOEIC, học vui như chơi game.',
+      url: 'https://greenpanda.vhphuoc.io.vn',
       tag: 'Học tập',
       icon: '🐼',
+    },
+    {
+      id: 'thiep-online',
+      name: 'Thiệp Online — Tạo Thiệp Mời',
+      description: 'Tạo thiệp cưới, thiệp mời online miễn phí với 50 mẫu: đếm ngược, chỉ đường, mã QR, khách xác nhận tham dự.',
+      url: 'https://thiepmoi.vhphuoc.io.vn',
+      tag: 'Công cụ',
+      icon: '💌',
+      isNew: true,
+    },
+    {
+      id: 'on-thi-pnt',
+      name: 'Ôn Thi Bảo Hiểm Phi Nhân Thọ',
+      description: '953 câu hỏi, 15 đề thi thử có giờ, ôn theo chủ đề, flashcard và mẹo nhớ cho kỳ thi chứng chỉ đại lý bảo hiểm phi nhân thọ.',
+      url: 'https://pnt.vhphuoc.io.vn',
+      tag: 'Học tập',
+      icon: '📝',
+      isNew: true,
+    },
+    {
+      id: 'tao-ma-qr',
+      name: 'Tạo Mã QR Miễn Phí',
+      description: 'Tạo mã VietQR chuyển khoản ngân hàng miễn phí, thẻ QR đẹp, danh thiếp có mã QR.',
+      url: 'https://qr.vhphuoc.io.vn',
+      tag: 'Công cụ',
+      icon: '🔳',
     },
     {
       id: 'tro-choi',
@@ -101,28 +128,12 @@ export const DEFAULT_CONTENT: SiteContent = {
       icon: '🎨',
     },
     {
-      id: 'tao-ma-qr',
-      name: 'Tạo Mã QR Miễn Phí',
-      description: 'Tạo mã VietQR chuyển khoản ngân hàng miễn phí, thẻ QR đẹp, danh thiếp có mã QR.',
-      url: 'https://qr.vhphuoc.shop',
-      tag: 'Công cụ',
-      icon: '🔳',
-    },
-    {
       id: 'gia-pha',
       name: 'Gia Phả Thông Minh',
       description: 'Lưu trữ cây gia phả, tra cứu cách xưng hô họ hàng, dòng thời gian, xuất Excel/PDF/PNG.',
       url: 'https://smart-family-tree-gray.vercel.app',
       tag: 'Công cụ',
       icon: '🌳',
-    },
-    {
-      id: 'am-thanh-12-con-giap',
-      name: 'Bảng Âm Thanh 12 Con Giáp',
-      description: 'Chạm vào con vật để nghe tiếng kêu thật — giúp bé học 12 con giáp.',
-      url: 'https://virusphuoc-blip.github.io/bang-am-thanh-12-con-giap/',
-      tag: 'Trò chơi',
-      icon: '🐯',
     },
     {
       id: 'du-lich-trung-quoc',
@@ -133,12 +144,29 @@ export const DEFAULT_CONTENT: SiteContent = {
       icon: '🏯',
     },
     {
+      id: 'am-thanh-12-con-giap',
+      name: 'Bảng Âm Thanh 12 Con Giáp',
+      description: 'Chạm vào con vật để nghe tiếng kêu thật — giúp bé học 12 con giáp.',
+      url: 'https://virusphuoc-blip.github.io/bang-am-thanh-12-con-giap/',
+      tag: 'Trò chơi',
+      icon: '🐯',
+    },
+    {
       id: 'storycut',
       name: 'Storycut',
       description: 'Công cụ ghép video trên máy tính: dòng thời gian, phụ đề, logo, xuất 1080p.',
       url: 'https://github.com/virusphuoc-blip/storycut',
       tag: 'Công cụ',
       icon: '🎬',
+    },
+    {
+      id: 'phong-hop-vhp',
+      name: 'Phòng Họp VHP',
+      description: 'Phòng họp nhóm trực tuyến của VHP, đang được xây dựng.',
+      url: 'https://team.vhphuoc.io.vn',
+      tag: 'Công cụ',
+      icon: '🎥',
+      comingSoon: true,
     },
   ],
   channels: [
@@ -175,7 +203,8 @@ export function isEmail(value: string): boolean {
 }
 
 /** Button label: code-hosting downloads get "Xem / Tải về", everything else "Mở ứng dụng". */
-export function linkLabel(link: string): string {
+export function linkLabel(link: string, comingSoon?: boolean): string {
+  if (comingSoon) return 'Xem trước'
   try {
     return new URL(link).hostname === 'github.com' ? 'Xem / Tải về' : 'Mở ứng dụng'
   } catch {
@@ -218,6 +247,7 @@ export function normalizeContent(raw: unknown): SiteContent {
           tag: isTag(p.tag) ? p.tag : 'Công cụ',
           icon: str(p.icon, '✨', 8),
           ...(p.isNew === true ? { isNew: true } : {}),
+          ...(p.comingSoon === true ? { comingSoon: true } : {}),
         }))
         .filter((p) => p.name && p.url)
         .slice(0, MAX_PROJECTS)

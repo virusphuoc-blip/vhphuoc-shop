@@ -164,12 +164,17 @@ function Projects({ content }: { content: SiteContent }) {
                       Mới
                     </span>
                   )}
+                  {p.comingSoon && (
+                    <span className="ml-1.5 inline-block rounded-full bg-amber-400/15 px-2 py-0.5 text-[11px] font-bold text-amber-200 ring-1 ring-amber-300/40" data-testid="soon-badge">
+                      Sắp ra mắt
+                    </span>
+                  )}
                   <h3 className="mt-1 font-bold leading-snug">{p.name}</h3>
                 </div>
               </div>
               <p className="mt-3 flex-1 text-sm leading-relaxed text-white/70">{p.description}</p>
-              <a {...ext} href={p.url} className="mt-4 inline-flex items-center justify-center gap-1.5 rounded-xl bg-white/10 px-4 py-2.5 text-sm font-semibold ring-1 ring-white/15 transition group-hover:bg-white group-hover:text-[#0b0820]" aria-label={`${linkLabel(p.url)}: ${p.name} (tab mới)`}>
-                {linkLabel(p.url)} <ArrowIcon />
+              <a {...ext} href={p.url} className="mt-4 inline-flex items-center justify-center gap-1.5 rounded-xl bg-white/10 px-4 py-2.5 text-sm font-semibold ring-1 ring-white/15 transition group-hover:bg-white group-hover:text-[#0b0820]" aria-label={`${linkLabel(p.url, p.comingSoon)}: ${p.name} (tab mới)`}>
+                {linkLabel(p.url, p.comingSoon)} <ArrowIcon />
               </a>
             </li>
           ))}
