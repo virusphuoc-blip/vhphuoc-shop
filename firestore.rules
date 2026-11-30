@@ -16,6 +16,15 @@ service cloud.firestore {
         && request.resource.data.projects.size() <= 60;
     }
 
+    // Private project map (#/so-do): only the admin can read or write it.
+    match /private/projectMap {
+      allow read: if isAdmin();
+      allow write: if isAdmin()
+        && request.resource.data.keys().hasOnly(['projects', 'updatedAt'])
+        && request.resource.data.projects is list
+        && request.resource.data.projects.size() <= 100;
+    }
+
     match /{document=**} {
       allow read, write: if false;
     }

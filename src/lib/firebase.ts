@@ -11,6 +11,7 @@ import {
 import type { Auth, User } from 'firebase/auth'
 import type { SiteContent } from './content'
 import { normalizeContent } from './content'
+import { normalizeProjectMap, type MapProject } from './projectMap'
 
 export const ADMIN_USERNAME = 'phuocvh'
 export const ADMIN_EMAIL = 'phuocvh@vhphuoc.shop'
@@ -128,4 +129,25 @@ export async function logout(): Promise<void> {
   const auth = await getAuth()
   const { signOut } = await import('firebase/auth')
   await signOut(auth)
+}
+
+const projectMapRef = () => doc(getDb(), 'private', 'projectMap')
+
+export type ProjectMapResult = { ok: true; projects: MapProject[] | null } | { ok: false; error: 'denied' | 'network' }
+
+/** Owner-only document; `projects: null` means it has not been created yet. */
+export async function fetchProjectMap(): Promise<ProjectMapResult> {
+  try {
+    await getAuth()
+    const snap = await withTimeout(getDoc(projectMapRef()), 10000)
+    return { ok: true, projects: snap.exists() ? normalizeProjectMap(snap.data()) : null }
+  } catch (e) {
+    const code = (e as { code?: string }).code ?? ''
+    return { ok: false, error: code.includes('permission-denied') ? 'denied' : 'network' }
+  }
+}
+
+export async function saveProjectMap(projects: MapProject[]): Promise<void> {
+  await getAuth()
+  await setDoc(projectMapRef(), { projects: JSON.parse(JSON.stringify(projects)), updatedAt: serverTimestamp() })
 }

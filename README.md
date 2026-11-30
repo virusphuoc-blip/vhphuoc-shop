@@ -18,6 +18,12 @@ Nội dung mặc định nằm trong `src/lib/content.ts`; phiên bản trong `s
 - Đăng nhập: tên `phuocvh` → Firebase Auth Email/Password `phuocvh@vhphuoc.shop`. Tài khoản do chủ sở hữu tạo trong Firebase console.
 - `firestore.rules`: đọc công khai, chỉ admin được ghi. Chủ sở hữu tự duyệt và đăng trong Firebase console.
 
+## Sơ đồ dự án riêng (`#/so-do`)
+
+- Chỉ tài khoản quản trị (`phuocvh`) xem được; trang không có link từ trang chủ và gắn `noindex`.
+- Dữ liệu sơ đồ (link quản trị, repo) chỉ nằm ở Firestore `private/projectMap`, không có trong bundle công khai. Rules chỉ cho admin đọc/ghi.
+- Lần đầu: đăng nhập, bấm "Nhập JSON" hoặc "Tạo từ danh sách trang chủ", rồi Lưu.
+
 Chạy thử với emulator (cần Java 21+):
 
 ```bash
