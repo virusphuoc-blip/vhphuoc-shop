@@ -186,7 +186,7 @@ export const DEFAULT_CONTENT: SiteContent = {
     },
   ],
   tiktok: { handle: '@vhphuocln', url: 'https://www.tiktok.com/@vhphuocln' },
-  email: 'huuphuocln@gmail.com',
+  email: 'lienhe@vhphuoc.io.vn',
 }
 
 export function isSafeUrl(url: string): boolean {
