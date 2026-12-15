@@ -51,12 +51,27 @@ function initialDark() {
   return window.matchMedia('(prefers-color-scheme: dark)').matches
 }
 
+function ProjectImage({ name }: { name: 'town' | 'sg' }) {
+  return (
+    <img
+      src={`/${name}.webp`}
+      srcSet={`/${name}-400.webp 400w, /${name}-640.webp 640w, /${name}.webp 900w`}
+      sizes="(min-width: 1312px) 378px, (min-width: 880px) calc(30vw - 16px), (min-width: 640px) calc(45vw - 10px), 90vw"
+      width="900"
+      height="450"
+      loading="lazy"
+      decoding="async"
+      alt=""
+    />
+  )
+}
+
 function ProjectCard({ p }: { p: Project }) {
   const index = featured.indexOf(p.id)
   const art = [
-    <img src="/town.webp" alt="" />,
-    <img src="/sg.webp" alt="" />,
-    <img src="/store.svg" alt="" />,
+    <ProjectImage name="town" />,
+    <ProjectImage name="sg" />,
+    <img src="/store.svg" width="440" height="210" loading="lazy" alt="" />,
     <Wallet />,
     <ScanText />,
     <span>🐼</span>,
@@ -268,7 +283,17 @@ export default function Home({ content }: { content: SiteContent }) {
               </div>
             </div>
           </div>
-          <div className="scene" aria-hidden="true" />
+          <div className="scene" aria-hidden="true">
+            <img
+              src="/hero.webp"
+              srcSet="/hero-480.webp 480w, /hero-800.webp 800w, /hero-1100.webp 1100w, /hero-1440.webp 1440w, /hero.webp 1920w"
+              sizes="(min-width: 1700px) 1100px, (min-width: 880px) 62vw, 100vw"
+              width="1920"
+              height="960"
+              fetchPriority="high"
+              alt=""
+            />
+          </div>
         </div>
         <Projects projects={projects} />
         <section id="dich-vu" className="wrap service">

@@ -3,7 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <link rel="preload" as="image" href="/hero.webp" />
+    <link rel="preload" as="image" fetchpriority="high"
+      imagesrcset="/hero-480.webp 480w, /hero-800.webp 800w, /hero-1100.webp 1100w, /hero-1440.webp 1440w, /hero.webp 1920w"
+      imagesizes="(min-width: 1700px) 1100px, (min-width: 880px) 62vw, 100vw" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource-variable/manrope/files/manrope-vietnamese-wght-normal.woff2" />
     <title>VHP Media — Các dự án miễn phí của VH Phước</title>
     <meta name="description" content="Khám phá Lộc Ninh City, SG City, VHP Shop, Thu Chi Easy, VHPScanner, GreenPanda, các kênh YouTube của VH Phước và dịch vụ web riêng từ 20.000đ/tháng." />
     <meta name="author" content="VH Phước" />
