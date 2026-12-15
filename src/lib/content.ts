@@ -56,6 +56,22 @@ export const DEFAULT_CONTENT: SiteContent = {
   },
   projects: [
     {
+      id: 'loc-ninh-city',
+      name: 'Lộc Ninh City',
+      description: 'Dạo phố, lái xe, mua đất và xây nhà trong thế giới 3D mô phỏng thị trấn Lộc Ninh.',
+      url: 'https://locninhcity.io.vn/',
+      tag: 'Trò chơi',
+      icon: '🏡',
+    },
+    {
+      id: 'sg-city',
+      name: 'SG City',
+      description: 'Cầm lái và khám phá những con đường Sài Gòn trong trò chơi lái xe 3D.',
+      url: 'https://sgcity.vhphuoc.io.vn/',
+      tag: 'Trò chơi',
+      icon: '🌆',
+    },
+    {
       id: 'vhp-shop',
       name: 'VHP Shop — Tạo Web Bán Hàng',
       description:
@@ -64,6 +80,22 @@ export const DEFAULT_CONTENT: SiteContent = {
       tag: 'Công cụ',
       icon: '🛍️',
       isNew: true,
+    },
+    {
+      id: 'thu-chi-easy',
+      name: 'Thu Chi Easy',
+      description: 'Ghi lại thu chi, quản lý nhiều ví và theo dõi ngân sách, tiết kiệm trên nhiều thiết bị.',
+      url: 'https://thuchieasy.vhphuoc.io.vn/',
+      tag: 'Công cụ',
+      icon: '💰',
+    },
+    {
+      id: 'vhp-scanner',
+      name: 'VHPScanner',
+      description: 'Quét tài liệu, nhận dạng văn bản và quản lý tệp PDF.',
+      url: 'https://scanner.vhphuoc.io.vn/',
+      tag: 'Công cụ',
+      icon: '📄',
     },
     {
       id: '2hand',
@@ -252,6 +284,13 @@ export function normalizeContent(raw: unknown): SiteContent {
         .filter((p) => p.name && p.url)
         .slice(0, MAX_PROJECTS)
     : d.projects
+
+  // Upgrade the original cached or Firestore catalog without replacing custom entries.
+  const additions = new Set(['loc-ninh-city', 'sg-city', 'thu-chi-easy', 'vhp-scanner'])
+  const original = d.projects.filter(p => !additions.has(p.id))
+  if (projects.length === original.length && original.every(old => projects.some(p => p.id === old.id))) {
+    projects.unshift(...d.projects.filter(p => additions.has(p.id)))
+  }
 
   const channels = d.channels.map((dc, i) => {
     const c = (Array.isArray(r.channels) ? r.channels[i] : null) as Record<string, unknown> | null

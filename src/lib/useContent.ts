@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
 import { DEFAULT_CONTENT, normalizeContent, type SiteContent } from './content'
-import { fetchContent } from './firebase'
 
 const CACHE_KEY = 'vhp-content-v2'
 
@@ -26,11 +25,14 @@ export function useContent(): SiteContent {
   const [content, setContent] = useState<SiteContent>(readCache)
   useEffect(() => {
     let alive = true
-    fetchContent().then((remote) => {
-      if (!alive || !remote) return
-      setContent(remote)
-      writeCache(remote)
-    })
+    import('./firebase')
+      .then(({ fetchContent }) => fetchContent())
+      .catch(() => null)
+      .then((remote) => {
+        if (!alive || !remote) return
+        setContent(remote)
+        writeCache(remote)
+      })
     return () => {
       alive = false
     }

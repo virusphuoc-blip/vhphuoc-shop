@@ -11,7 +11,7 @@ export default function Footer({ email }: { email: string }) {
             {email}
           </a>
         </p>
-        <p className="mt-1 text-xs text-white/40">VHP Media v{VERSION}</p>
+        <p className="mt-1 text-xs text-white/40">Phiên bản {VERSION}/12/26</p>
       </div>
     </footer>
   )
