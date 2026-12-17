@@ -218,7 +218,7 @@ export default function Home({ content }: { content: SiteContent }) {
               setActive('top')
             }}
           >
-            <img width="38" height="38" src="/icon.svg" alt="" />
+            <img width="54" height="54" className="h-12 w-12 sm:h-[54px] sm:w-[54px]" src="/vh-phuoc.png" alt="" />
             VHP Media
           </a>
           <nav id="navigation" data-open={open} aria-label="Điều hướng chính">
